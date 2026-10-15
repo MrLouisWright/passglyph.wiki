@@ -18,6 +18,8 @@
 | `mount` / `mountStatus` | functions | — | Placement of badge canvases / live region |
 | `crypto` | `Crypto` | `globalThis.crypto` | e.g. `require('node:crypto').webcrypto` in tests |
 | `unsafeSalt` | `Uint8Array` | — | **Testing only**: reproducible sequences |
+| `credit` | `boolean` | `false` | Append a small “Built with passglyph” link (`class="passglyph-credit"`). Fixed text only; off by default |
+| `creditTarget` | `HTMLElement \| string` | after status | Container (or CSS selector) for the credit link |
 
 ### DOM contract (inline)
 
@@ -29,6 +31,15 @@
 ```
 
 The styles are set via CSSOM, not markup. Nothing in the DOM depends on the password except the match text. There are no code points and no path data. `detach()` restores the original inline styles exactly.
+
+
+### Optional credit CSS
+
+```css
+.passglyph-credit { font-size: 0.75rem; opacity: 0.65; }
+```
+
+`detach()` removes the credit link. Nothing password-derived is written into it.
 
 ## `<pass-glyph>` (`passglyph/element`)
 
